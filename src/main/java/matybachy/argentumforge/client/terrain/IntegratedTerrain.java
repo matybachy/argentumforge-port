@@ -20,18 +20,7 @@ import java.lang.reflect.Field;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/**
- * Installs ArgentumForge's section compiler into the real RenderGlobal terrain lifecycle.
- *
- * <p>RenderGlobal keeps its chunk factory ({@code renderChunkFactory}, SRG {@code field_175007_a})
- * and draw container ({@code renderContainer}, SRG {@code field_174996_N}) in private fields and
- * passes the factory to every new ViewFrustum in {@code loadRenderers}. Replacing both and calling
- * {@code loadRenderers()} makes every terrain section an {@link ArgentumRenderChunk} or
- * {@link ArgentumListedRenderChunk}, compiled by the vanilla worker threads, uploaded by the vanilla
- * dispatcher on the client thread and drawn by the vanilla layer passes. No overlay is drawn and no
- * class is transformed. loadRenderers only reassigns these fields when the VBO setting flips; the
- * client-tick check reinstalls in that case. Any failure restores vanilla objects.</p>
- */
+
 public final class IntegratedTerrain {
     private static final Logger LOGGER = LogManager.getLogger("ArgentumForge");
     private static final int MAX_SNAPSHOT_FAILURES = 16;
@@ -64,7 +53,7 @@ public final class IntegratedTerrain {
         return installed;
     }
 
-    /** True when the installed objects are the VBO variants; meaningful only while {@link #isInstalled()}. */
+
     public static boolean isInstalledWithVbo() {
         return installedWithVbo;
     }
@@ -73,17 +62,17 @@ public final class IntegratedTerrain {
         return installed && ArgentumConfig.enableTerrainBoundsCulling;
     }
 
-    /** Client world unload: release every pending snapshot (they pin chunks of the old world). */
+
     public static void onClientWorldUnload() {
         SnapshotCompileSupport.discardAll();
     }
 
-    /** RenderTickEvent START: resets the per-frame snapshot capture budget. */
+
     public static void onRenderFrameStart() {
         capturesThisFrame = 0;
     }
 
-    /** ClientTickEvent END. */
+
     public static void onClientTick(Minecraft mc) {
         if (++windowTicks >= REINSTALL_WINDOW_TICKS) {
             windowTicks = 0;
@@ -158,7 +147,7 @@ public final class IntegratedTerrain {
         }
     }
 
-    /** Client thread only. Reserves one snapshot against the per-frame budget and memory cap. */
+
     static boolean tryReserveSnapshot() {
         if (!installed || snapshotsDisabledByFailure || !isRequested()) return false;
         int budget = ArgentumConfig.terrainSnapshotsPerFrame;
@@ -203,7 +192,7 @@ public final class IntegratedTerrain {
         TerrainDebug.appendDebugLines(lines);
     }
 
-    /** Terrain path state for the F3 compatibility line. */
+
     public static String describeState() {
         if (installed) return installedWithVbo ? "installed (VBO)" : "installed (display lists)";
         if (!ArgentumForge.ENABLE_EXPERIMENTAL_CHUNK_RENDERER || !ArgentumConfig.isIntegratedTerrainMode()) return "off";

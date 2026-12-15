@@ -75,25 +75,17 @@ public final class ArgentumConfig {
         sync();
     }
 
-    /** The backing Forge configuration, used by the in-game config screen. Null before preInit. */
+
     public static Configuration getConfiguration() {
         return config;
     }
 
-    /** Re-reads every value from the backing configuration (after load and after the config screen saves). */
+
     public static void sync() {
         sync(true, true);
     }
 
-    /**
-     * Re-reads the configuration into the static fields.
-     *
-     * @param applyReloadOptions false keeps the current {@code enableExperimentalRenderer}, {@code terrainMode} and
-     *                           {@code allowIntegratedTerrainWithOptiFine}:
-     *                           the video settings screen applies those (which reload the chunk renderer) only when
-     *                           it is left, not on every click
-     * @param save               false leaves writing the file to the caller
-     */
+
     public static void sync(boolean applyReloadOptions, boolean save) {
         Configuration cfg = config;
         if (cfg == null) return;
@@ -143,7 +135,7 @@ public final class ArgentumConfig {
             disableExperimentalRendererWithDawn = cfg.getBoolean("disableExperimentalRendererWithDawn", CAT_RENDERER, false, "Optionally disable only the terrain path (integrated compiler or legacy overlay) when Dawn Client is present; unrelated optional hooks remain controlled by their own settings. Dawn itself is never disabled.");
             enableWeatherHooksWithDawn = cfg.getBoolean("enableWeatherHooksWithDawn", CAT_FEATURES, false, "Also install the optional weather renderer when Dawn Client is present. Off by default: the provider weather renderer replaces the vanilla body of EntityRenderer.renderRainSnow, where Dawn applies its own weather settings.");
             debugSnapshotBounds = cfg.getBoolean("debugSnapshotBounds", CAT_FALLBACKS, false, "Debug: check every terrain snapshot index against the captured region and log the first reads that fall outside it (with a stack trace). Use when another mod clamps out-of-range RegionRenderCache reads, which would otherwise hide them. Costs some performance.");
-            // Options of the removed Mixin build (see the mixin-variant branch); drop them from existing files.
+
             boolean removedStale = cfg.getCategory(CAT_FEATURES).remove("enableParticleCulling") != null;
             removedStale |= cfg.getCategory(CAT_FEATURES).remove("enableFontWidthCache") != null;
             if (removedStale) cfg.save();
@@ -163,7 +155,7 @@ public final class ArgentumConfig {
         }
     }
 
-    /** Resets every property of every category to its default value. The caller saves and syncs. */
+
     public static void resetToDefaults() {
         Configuration cfg = config;
         if (cfg == null) return;

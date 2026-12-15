@@ -17,15 +17,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Shared layout and behaviour of the ArgentumForge video settings screens: title centred at the top, a two-column
- * grid of 150x20 controls (left column at centre - 155, right at centre + 5, rows 21 px apart, an odd last control
- * alone in the left column), sliders for numeric options and a 200 px Done button centred at the bottom.
- *
- * <p>Done and Esc return to the parent screen. Every close saves the ArgentumForge config and the vanilla options
- * ({@code GameSettings.saveOptions}, which the vanilla video screen does on Done and other clients may hook there).
- * Leaving the screens altogether applies pending reload options through {@link VideoSettingsSession}.</p>
- */
+
 abstract class ArgentumSettingsScreen extends GuiScreen implements GuiSlider.ISlider {
     static final int DONE_ID = 200;
     private static final int FIRST_CONFIG_ID = 1000;
@@ -45,10 +37,10 @@ abstract class ArgentumSettingsScreen extends GuiScreen implements GuiSlider.ISl
         this.titleKey = titleKey;
     }
 
-    /** Adds this page's controls with the add* methods, in grid order. */
+
     protected abstract void addControls();
 
-    /** Page-specific buttons (page links, reset). */
+
     protected void onPageButton(GuiButton button) throws IOException {
     }
 
@@ -64,7 +56,6 @@ abstract class ArgentumSettingsScreen extends GuiScreen implements GuiSlider.ISl
         refreshStates();
     }
 
-    // ---- layout ----
 
     private int slotX() {
         return width / 2 - COLUMN_OFFSET + (slot % 2) * COLUMN_STEP;
@@ -74,7 +65,7 @@ abstract class ArgentumSettingsScreen extends GuiScreen implements GuiSlider.ISl
         return height / 6 + ROW_HEIGHT * (slot / 2) - 12;
     }
 
-    /** Starts the next control on a new row (leaves the right column empty after an odd count). */
+
     protected void endRow() {
         if (slot % 2 == 1) slot++;
     }
@@ -116,7 +107,7 @@ abstract class ArgentumSettingsScreen extends GuiScreen implements GuiSlider.ISl
         return button;
     }
 
-    /** A disabled button used as a read-only status line. */
+
     protected void addStatus(int id, String text) {
         GuiButton button = new GuiButton(id, slotX(), slotY(), 150, 20, text);
         button.enabled = false;
@@ -124,7 +115,7 @@ abstract class ArgentumSettingsScreen extends GuiScreen implements GuiSlider.ISl
         slot++;
     }
 
-    /** A button spanning both columns on its own row. */
+
     protected GuiButton addWideButton(int id, String textKey) {
         endRow();
         GuiButton button = new GuiButton(id, width / 2 - COLUMN_OFFSET, slotY(), 2 * COLUMN_OFFSET, 20, I18n.format(textKey));
@@ -133,14 +124,13 @@ abstract class ArgentumSettingsScreen extends GuiScreen implements GuiSlider.ISl
         return button;
     }
 
-    // ---- text ----
 
     private static String label(ConfigOption option) {
         String text = I18n.format("argentumforge.option." + option.key);
         return option.reload ? text + " " + I18n.format("argentumforge.video.reload") : text;
     }
 
-    /** Shortens the label so that "label: value" fits the 150 px button. */
+
     private String fit(String label, String value) {
         String text = label;
         while (text.length() > 4 && fontRendererObj.getStringWidth(text + ": " + value) > TEXT_WIDTH) {
@@ -162,7 +152,7 @@ abstract class ArgentumSettingsScreen extends GuiScreen implements GuiSlider.ISl
         binding.button.displayString = fit(label(binding.option), value) + ": " + value;
     }
 
-    /** Disables overlay-only options while the (pending) terrain mode is integrated. */
+
     protected void refreshStates() {
         boolean integrated = ConfigOption.pendingIntegratedMode();
         for (Binding binding : bindings) {
@@ -170,12 +160,11 @@ abstract class ArgentumSettingsScreen extends GuiScreen implements GuiSlider.ISl
         }
     }
 
-    /** Extra page-specific enable rule. */
+
     protected boolean isOptionEnabled(ConfigOption option) {
         return true;
     }
 
-    // ---- input ----
 
     @Override
     protected void actionPerformed(GuiButton button) throws IOException {
@@ -190,7 +179,7 @@ abstract class ArgentumSettingsScreen extends GuiScreen implements GuiSlider.ISl
             mc.gameSettings.setOptionValue(option, 1);
             button.displayString = mc.gameSettings.getKeyBinding(option);
             if (mc.gameSettings.guiScale != guiScale) {
-                // Same as the vanilla video screen: re-layout for the new scaled resolution.
+
                 ScaledResolution resolution = new ScaledResolution(mc);
                 setWorldAndResolution(mc, resolution.getScaledWidth(), resolution.getScaledHeight());
             }
@@ -221,7 +210,7 @@ abstract class ArgentumSettingsScreen extends GuiScreen implements GuiSlider.ISl
     @Override
     public void onChangeSliderValue(GuiSlider slider) {
         Binding binding = find(slider);
-        // GuiSlider reports its initial value from its constructor, before the binding exists.
+
         if (binding == null) return;
         Property property = binding.option.property();
         if (property == null || property.getInt() == slider.getValueInt()) return;
@@ -251,9 +240,7 @@ abstract class ArgentumSettingsScreen extends GuiScreen implements GuiSlider.ISl
         super.keyTyped(typedChar, keyCode);
     }
 
-    // ---- navigation ----
 
-    /** Opens a screen that returns here (a subpage or a confirmation); the session stays open. */
     protected void openChild(GuiScreen screen) {
         internalNavigation = true;
         mc.displayGuiScreen(screen);
@@ -269,7 +256,7 @@ abstract class ArgentumSettingsScreen extends GuiScreen implements GuiSlider.ISl
         super.onGuiClosed();
         Configuration cfg = ArgentumConfig.getConfiguration();
         if (cfg != null && cfg.hasChanged()) cfg.save();
-        // This screen replaces the vanilla video settings screen, which saves the vanilla options on Done.
+
         mc.gameSettings.saveOptions();
         if (!internalNavigation) VideoSettingsSession.onLeft(mc);
         internalNavigation = false;

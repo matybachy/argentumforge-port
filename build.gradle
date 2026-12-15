@@ -25,14 +25,13 @@ tasks.withType(JavaCompile) {
     options.encoding = 'UTF-8'
 }
 
-// No Mixin, coremod or tweaker: ArgentumForge uses only Forge events and reflection, so it never competes with
-// the Mixin runtime and mixins of clients such as Dawn. The Mixin build lives on the mixin-variant branch.
+
 minecraft {
     version = project.forge_version
     runDir = "run"
     mappings = project.mappings
     makeObfSourceJar = false
-    // ./gradlew runClient -PsmokeTest : creates a world, enables every feature, checks it, screenshots and quits.
+
     if (project.hasProperty('smokeTest')) {
         clientJvmArgs += "-Dargentumforge.smokeTest=true"
     }

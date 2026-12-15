@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Manages nearby chunk meshes and their render passes. */
+
 public final class ChunkMeshManager {
     private static final Logger LOGGER = LogManager.getLogger("ArgentumForge");
     private static final long FAILED_REBUILD_RETRY_TICKS = 20L;
@@ -63,7 +63,7 @@ public final class ChunkMeshManager {
         }
     }
 
-    /** Marks a block's chunk and adjacent chunks dirty for boundary-face changes. */
+
     public void markBlockDirty(int blockX, int blockZ) {
         int chunkX = blockX >> 4;
         int chunkZ = blockZ >> 4;
@@ -247,7 +247,7 @@ public final class ChunkMeshManager {
         }
     }
 
-    /** Capture camera planes before ArgentumRenderer applies its overlay translation. */
+
     public void prepareVisibility(Entity view, double cameraX, double cameraY, double cameraZ) {
         if (view != null) culler.prepare(view, cameraX, cameraY, cameraZ);
     }

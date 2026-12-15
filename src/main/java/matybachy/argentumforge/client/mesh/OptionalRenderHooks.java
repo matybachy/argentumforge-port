@@ -26,7 +26,7 @@ public final class OptionalRenderHooks {
     private Integer originalParticleSetting;
     private int lastAppliedParticleSetting = -1;
     private WorldClient itemWorld;
-    // Render-thread caches: entity/renderer classes never change package at runtime.
+
     private final Map<Class<?>, Boolean> vanillaEntityClasses = new IdentityHashMap<Class<?>, Boolean>();
     private final Map<Class<?>, Boolean> vanillaRendererClasses = new IdentityHashMap<Class<?>, Boolean>();
 
@@ -56,7 +56,7 @@ public final class OptionalRenderHooks {
                 originalParticleSetting = Integer.valueOf(mc.gameSettings.particleSetting);
             } else if (lastAppliedParticleSetting >= 0
                     && mc.gameSettings.particleSetting != lastAppliedParticleSetting) {
-                // Preserve a setting change made by the user while throttling is active.
+
                 originalParticleSetting = Integer.valueOf(mc.gameSettings.particleSetting);
             }
             int appliedSetting = RenderOptimizationMath.throttledParticleSetting(
@@ -130,7 +130,7 @@ public final class OptionalRenderHooks {
         return cached.booleanValue();
     }
 
-    /** True when the late RenderWorldLastEvent pass has optional work besides the legacy overlay. */
+
     public boolean hasLateRenderWork() {
         return canUseCloudFallbackRenderer();
     }
@@ -231,7 +231,7 @@ public final class OptionalRenderHooks {
 
     private boolean canUseCloudFallbackRenderer() {
         if (mc == null || mc.theWorld == null || mc.gameSettings == null) return false;
-        // OptiFine keeps its own Clouds setting; vanilla's clouds value alone does not say whether clouds are wanted.
+
         if (CompatibilityEnvironment.isOptiFinePresent() && !ArgentumConfig.enableCloudHooksWithOptiFine) return false;
         return RenderOptimizationMath.shouldRunCloudFallback(
                 mc.gameSettings.clouds,

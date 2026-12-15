@@ -2,7 +2,7 @@ package matybachy.argentumforge.client.mesh;
 
 import java.util.Arrays;
 
-/** Growable primitive float buffer used by the overlay meshers instead of boxed {@code List<Float>}. */
+
 final class FloatArrayList {
     private float[] data;
     private int size;

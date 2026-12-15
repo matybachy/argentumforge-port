@@ -17,17 +17,7 @@ import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Render-thread copy of the inputs needed to compile one 16x16x16 render section: block states,
- * raw sky/block light, biomes and tile-entity references for a 20x20x20 region (two blocks of
- * padding, the same footprint vanilla's {@code RegionRenderCache} covers). The arrays are filled
- * once during {@link #capture} and never mutated, so worker threads can read them without touching
- * live {@link Chunk} storage. Only chunks the client provider already has loaded are read; missing
- * chunks are recorded as air with default light, as Forge's ChunkCache does for a null chunk.
- * Tile-entity objects are shared live references (vanilla's worker compilation shares them too);
- * they are not made immutable by being stored here. Sections whose chunk levels are empty store no
- * arrays at all, because vanilla's rebuildChunk does not query blocks for them.
- */
+
 final class SectionSnapshot {
     static final int PADDING = 2;
     static final int SIZE = 16 + PADDING * 2;
@@ -39,7 +29,7 @@ final class SectionSnapshot {
     final int originZ;
     final boolean hasNoSky;
     final boolean levelsEmpty;
-    /** Per {@link EnumWorldBlockLayer#ordinal()} bounds of blocks that can render in that layer, or null. */
+
     final GeometryBounds[] layerBounds;
     private final int minX;
     private final int minY;
@@ -70,10 +60,7 @@ final class SectionSnapshot {
         this.tileEntities = tileEntities;
     }
 
-    /**
-     * Must be called on the client thread; it reads live chunk storage. Returns null when the
-     * section's own chunk is not loaded, so the caller leaves that section on the vanilla path.
-     */
+
     static SectionSnapshot capture(World world, BlockPos origin) {
         final int originX = origin.getX();
         final int originY = origin.getY();
@@ -94,12 +81,12 @@ final class SectionSnapshot {
         Chunk[][] chunks = new Chunk[chunkMaxX - chunkMinX + 1][chunkMaxZ - chunkMinZ + 1];
         for (int cx = chunkMinX; cx <= chunkMaxX; cx++) {
             for (int cz = chunkMinZ; cz <= chunkMaxZ; cz++) {
-                // chunkExists avoids handing back the provider's shared blank chunk for unloaded columns.
+
                 chunks[cx - chunkMinX][cz - chunkMinZ] = provider.chunkExists(cx, cz) ? world.getChunkFromChunkCoords(cx, cz) : null;
             }
         }
 
-        // Same emptiness rule as ChunkCache for RenderChunk's (origin - 1, origin + 16) request.
+
         boolean levelsEmpty = true;
         for (int cx = (originX - 1) >> 4; cx <= (originX + 16) >> 4; cx++) {
             for (int cz = (originZ - 1) >> 4; cz <= (originZ + 16) >> 4; cz++) {
@@ -153,7 +140,7 @@ final class SectionSnapshot {
                         sky[index] = (byte) chunk.getLightFor(EnumSkyBlock.SKY, cursor);
                         block[index] = (byte) chunk.getLightFor(EnumSkyBlock.BLOCK, cursor);
                     } else if (storage == null) {
-                        // Same values Chunk.getBlockState/getLightFor return for an empty storage section.
+
                         state = air;
                         sky[index] = (byte) (chunk.canSeeSky(cursor) ? EnumSkyBlock.SKY.defaultLightValue : 0);
                         block[index] = 0;
@@ -172,7 +159,7 @@ final class SectionSnapshot {
                             }
                         }
                         if (blockType.hasTileEntity(state)) {
-                            // RegionRenderCache uses QUEUED; doing it here keeps creation on the client thread.
+
                             BlockPos immutable = new BlockPos(wx, wy, wz);
                             TileEntity tile = chunk.getTileEntity(immutable, Chunk.EnumCreateEntityType.QUEUED);
                             if (tile != null) tiles.put(immutable, tile);
@@ -182,7 +169,7 @@ final class SectionSnapshot {
             }
         }
 
-        // Padding-ring tile entities can be queried by neighbour-dependent block models.
+
         for (Chunk[] column : chunks) {
             for (Chunk chunk : column) {
                 if (chunk == null) continue;
@@ -242,7 +229,7 @@ final class SectionSnapshot {
                 && z >= minZ && z < minZ + SIZE;
     }
 
-    /** Captured region bounds, regardless of whether the section stored arrays (empty sections store none). */
+
     boolean inRegion(int x, int y, int z) {
         return x >= minX && x < minX + SIZE && y >= minY && y < minY + SIZE && z >= minZ && z < minZ + SIZE;
     }
@@ -274,7 +261,7 @@ final class SectionSnapshot {
     }
 
     private int index(int x, int y, int z) {
-        // Callers check contains() first; an index outside the region would silently read a neighbouring row.
+
         if (TerrainDebug.isEnabled() && !inRegion(x, y, z)) {
             TerrainDebug.reportOutOfRegion("snapshot index", x, y, z, this);
             throw new IndexOutOfBoundsException("Snapshot index outside " + describeRegion() + ": " + x + "," + y + "," + z);

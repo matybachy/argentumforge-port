@@ -2,7 +2,7 @@ package matybachy.argentumforge.client.mesh;
 
 import org.lwjgl.opengl.GL11;
 
-/** Small GL state helper used by the prototype terrain renderer. */
+
 public final class GLState {
     private GLState() {
     }

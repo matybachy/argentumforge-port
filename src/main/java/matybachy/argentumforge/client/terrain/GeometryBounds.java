@@ -1,6 +1,6 @@
 package matybachy.argentumforge.client.terrain;
 
-/** Inclusive world-space block range of the blocks a compiled section actually renders. */
+
 final class GeometryBounds {
     final int minX;
     final int minY;

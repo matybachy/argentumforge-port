@@ -3,7 +3,7 @@ package matybachy.argentumforge.client.terrain;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
 
-/** Lock-free counters for the integrated terrain path, shown on the F3 screen. */
+
 public final class TerrainStats {
     private static final AtomicLong SNAPSHOT_BUILDS = new AtomicLong();
     private static final AtomicLong VANILLA_REGION_BUILDS = new AtomicLong();

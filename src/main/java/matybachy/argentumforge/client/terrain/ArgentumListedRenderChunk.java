@@ -8,12 +8,9 @@ import net.minecraft.client.renderer.chunk.ListedRenderChunk;
 import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
-/**
- * Display-list-mode render section. Vanilla/Forge {@code rebuildChunk} still performs the block, layer, tile-entity
- * and visibility-graph compilation; this subclass only supplies snapshot-backed block access.
- */
+
 final class ArgentumListedRenderChunk extends ListedRenderChunk implements SnapshotRenderChunk {
-    // Assigned after the super constructor; super-constructor callbacks must tolerate null.
+
     private final SnapshotCompileSupport support = new SnapshotCompileSupport();
     private World snapshotWorld;
 

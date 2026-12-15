@@ -18,14 +18,7 @@ import org.apache.logging.log4j.Logger;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Development smoke test, active only with {@code -Dargentumforge.smokeTest=true}. It creates a creative world,
- * measures a vanilla phase, turns on every ArgentumForge feature in memory (the config file is not written),
- * spawns particles around the player, flips the VBO setting so both terrain variants are installed, checks that
- * the terrain path reports activity, saves a screenshot, turns the renderer off again, checks that vanilla objects are
- * restored and quits. FPS figures are logged for reference only; they are not a controlled benchmark.
- * Results are logged with the prefix {@code [SmokeTest]}; the last line is PASS or FAIL.
- */
+
 public final class SmokeTest {
     private static final Logger LOGGER = LogManager.getLogger("ArgentumForge");
     private static final int VANILLA_START = 150;
@@ -63,7 +56,7 @@ public final class SmokeTest {
     @SubscribeEvent
     public void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
-        // Launching from GuiOpenEvent would run inside Minecraft.startGame, before the client is fully initialized.
+
         if (!worldRequested && mc.currentScreen instanceof GuiMainMenu) launchWorldFromMenu();
         if (mc.theWorld == null || mc.thePlayer == null) return;
         ticksInWorld++;
@@ -150,8 +143,8 @@ public final class SmokeTest {
         }
         checkRestore(failures);
         LOGGER.info("[SmokeTest] {}", failures.isEmpty() ? "PASS" : "FAIL " + failures);
-        // Leave the world exactly like GuiIngameMenu's quit button, so the integrated server finishes saving before
-        // the JVM exits. Opening the menu releases mouse focus; otherwise this frame's camera update hits a null player.
+
+
         mc.theWorld.sendQuittingDisconnectingPacket();
         mc.loadWorld(null);
         mc.displayGuiScreen(new GuiMainMenu());
@@ -162,7 +155,7 @@ public final class SmokeTest {
         return samples == 0 ? 0 : sum / samples;
     }
 
-    /** Turning the master switch off must put the vanilla chunk factory and container back. */
+
     private void checkRestore(List<String> failures) {
         ArgentumConfig.enableExperimentalRenderer = false;
         ArgentumForge.ENABLE_EXPERIMENTAL_CHUNK_RENDERER = false;

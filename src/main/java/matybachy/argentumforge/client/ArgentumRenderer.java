@@ -32,8 +32,7 @@ public class ArgentumRenderer {
         Entity view = mc.getRenderViewEntity();
         if (view == null) return;
 
-        // terrainMode=integrated draws terrain through RenderGlobal's own passes, so the late
-        // pass only runs for the legacy overlay or for the optional cloud layer.
+
         boolean drawOverlay = ArgentumConfig.isOverlayTerrainMode()
                 && !ArgentumConfig.isExperimentalRendererDisabledByCompatibility();
         if (!drawOverlay && !optionalHooks.hasLateRenderWork()) return;
@@ -50,10 +49,7 @@ public class ArgentumRenderer {
         try {
             optionalHooks.onBeforeTerrainRender();
 
-            // Evaluate support before beginning the effect. Do not recheck support
-            // during cleanup: a failure may disable the pipeline, but cleanup
-            // must still be attempted in case framebuffer state needs restoration.
-            // The framebuffer effect only composites the legacy overlay pass.
+
             if (drawOverlay && effectPipeline.isSupported()) {
                 effectPipeline.begin();
                 effectStarted = true;
@@ -73,12 +69,12 @@ public class ArgentumRenderer {
                 meshManager.render();
             }
         } finally {
-            // Restore the main framebuffer before restoring the outer GL state.
+
             if (effectStarted) {
                 try {
                     effectPipeline.end();
                 } catch (Throwable ignored) {
-                    // Optional effects must never prevent vanilla rendering or cleanup.
+
                 }
             }
             try {

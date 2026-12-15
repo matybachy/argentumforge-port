@@ -5,11 +5,7 @@ import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.tileentity.TileEntity;
 
-/**
- * Delegating wrapper around one vanilla tile-entity renderer instance. It only skips a draw when
- * {@link BlockEntityDistanceCulling#shouldSkip} says the in-world block entity is beyond the
- * configured distance; every other call goes to the original renderer unchanged.
- */
+
 final class DistanceCulledTileEntityRenderer extends TileEntitySpecialRenderer<TileEntity> {
     private final TileEntitySpecialRenderer<TileEntity> delegate;
 

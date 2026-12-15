@@ -43,7 +43,7 @@ public class ClientProxy extends CommonProxy {
     public void preInit() {
         RendererValidation.validateStaticInvariants();
         renderer = new ArgentumRenderer();
-        // ArgentumConfig.sync() enables the legacy overlay mesh manager only in terrainMode=overlay.
+
         worldHooks = new ClientWorldHooks(meshManager);
         MinecraftForge.EVENT_BUS.register(this);
         MinecraftForge.EVENT_BUS.register(worldHooks);
@@ -57,8 +57,8 @@ public class ClientProxy extends CommonProxy {
 
     @Override
     public void postInit() {
-        // This build has no Mixin, coremod or tweaker (the Mixin build is on the mixin-variant branch): if a log shows
-        // "mixins.argentumforge.json" or "FontRendererMixin", an older ArgentumForge jar is installed.
+
+
         LOGGER.info("Active parts: mixins=none, enableExperimentalRenderer={}, enableEntityHooks={}, enableItemHooks={}, "
                         + "enableBlockEntityHooks={}, enableParticleHooks={}, enableWeatherHooks={}, enableCloudHooks={}, "
                         + "enableOptionalEffects={}, replaceVideoSettingsScreen={}, allowIntegratedTerrainWithOptiFine={}, "
@@ -81,8 +81,8 @@ public class ClientProxy extends CommonProxy {
             mc.displayGuiScreen(new ArgentumConfigScreen(null));
         }
         if (renderer != null) renderer.onClientTick();
-        // The FeatherOpt terrain gate suppresses only the terrain path; optional hooks
-        // (entity, item, particle, weather, cloud, block entity) keep their own settings.
+
+
         if (ArgentumForge.ENABLE_EXPERIMENTAL_CHUNK_RENDERER
                 && ArgentumConfig.isOverlayTerrainMode()
                 && !ArgentumConfig.isExperimentalRendererDisabledByCompatibility()) {
@@ -95,8 +95,8 @@ public class ClientProxy extends CommonProxy {
 
     @SubscribeEvent
     public void onWorldUnload(WorldEvent.Unload event) {
-        // RenderGlobal.setWorldAndLoadRenderers(null) keeps the old ViewFrustum, so pending
-        // snapshots would otherwise keep the unloaded world's chunks reachable.
+
+
         if (event.world != null && event.world.isRemote) IntegratedTerrain.onClientWorldUnload();
     }
 
@@ -127,11 +127,7 @@ public class ClientProxy extends CommonProxy {
         ArgentumConfig.sync();
     }
 
-    /**
-     * Shows the ArgentumForge video settings instead of the vanilla screen. Only the exact vanilla class is replaced
-     * (never subclasses or our own screen), not when OptiFine is detected, and regardless of the master switch, so
-     * the renderer can be turned on from there. The parent is the screen open when the event fires.
-     */
+
     @SubscribeEvent
     public void onGuiOpen(GuiOpenEvent event) {
         if (event.gui == null || event.gui.getClass() != GuiVideoSettings.class) return;
@@ -139,10 +135,7 @@ public class ClientProxy extends CommonProxy {
         event.gui = new ArgentumVideoSettingsGui(Minecraft.getMinecraft().currentScreen);
     }
 
-    /**
-     * With OptiFine, Options > Video Settings is OptiFine's screen (same class, patched in place) and is not replaced:
-     * add an "ArgentumForge..." button in its free top-left corner instead.
-     */
+
     @SubscribeEvent
     public void onInitGui(GuiScreenEvent.InitGuiEvent.Post event) {
         if (event.gui == null || event.gui.getClass() != GuiVideoSettings.class) return;

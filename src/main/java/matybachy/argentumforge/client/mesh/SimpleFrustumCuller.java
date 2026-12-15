@@ -3,7 +3,7 @@ package matybachy.argentumforge.client.mesh;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.entity.Entity;
 
-/** Conservative visibility checks for the experimental chunk-mesh overlay. */
+
 public final class SimpleFrustumCuller {
     private final int maxDistanceChunks;
     private double cameraX;
@@ -14,11 +14,7 @@ public final class SimpleFrustumCuller {
         this.maxDistanceChunks = Math.max(1, maxDistanceChunks);
     }
 
-    /**
-     * Captures the active 1.8.9 camera planes before the overlay applies its
-     * world-space camera translation. If the planes cannot be read, rendering
-     * fails open and the distance limit remains the only culling condition.
-     */
+
     public void prepare(Entity camera, double cameraX, double cameraY, double cameraZ) {
         this.cameraX = cameraX;
         this.cameraZ = cameraZ;
@@ -30,7 +26,7 @@ public final class SimpleFrustumCuller {
             frustum.setPosition(cameraX, cameraY, cameraZ);
             cameraFrustum = frustum;
         } catch (RuntimeException ignored) {
-            // Keep the conservative radius fallback if the renderer is unavailable.
+
         }
     }
 

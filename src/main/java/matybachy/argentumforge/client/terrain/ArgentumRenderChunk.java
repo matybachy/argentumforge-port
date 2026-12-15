@@ -8,12 +8,9 @@ import net.minecraft.client.renderer.chunk.RenderChunk;
 import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
-/**
- * VBO-mode render section. Vanilla/Forge {@code rebuildChunk} still performs the block, layer, tile-entity
- * and visibility-graph compilation; this subclass only supplies snapshot-backed block access.
- */
+
 final class ArgentumRenderChunk extends RenderChunk implements SnapshotRenderChunk {
-    // Assigned after the super constructor; super-constructor callbacks must tolerate null.
+
     private final SnapshotCompileSupport support = new SnapshotCompileSupport();
     private World snapshotWorld;
 

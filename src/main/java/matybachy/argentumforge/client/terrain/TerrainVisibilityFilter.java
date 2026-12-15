@@ -7,18 +7,7 @@ import org.lwjgl.opengl.GL11;
 
 import java.nio.FloatBuffer;
 
-/**
- * Second-stage section culling. Vanilla's setupTerrain already tests each full 16x16x16 section box
- * against the frustum and walks the cave-culling visibility graph. This filter additionally tests the
- * tighter box of blocks that can render in the requested layer of the installed compile result
- * (captured with Forge's {@code Block.canRenderInLayer}, plus a one-block margin for
- * models that extend outside their block) against the left/right/top/bottom camera planes.
- *
- * <p>The planes are derived exactly like ClippingHelperImpl from the GL projection and modelview
- * matrices current when RenderGlobal.setupTerrain calls ChunkRenderContainer.initialize. Near/far
- * planes are ignored so a differing far distance can never cull geometry. If the matrices are not
- * usable, or a section has no bounds recorded (vanilla-cache build), the section is drawn.</p>
- */
+
 final class TerrainVisibilityFilter {
     private static final double MARGIN = 1.0D;
     private final FloatBuffer projectionBuffer = BufferUtils.createFloatBuffer(16);
@@ -61,7 +50,7 @@ final class TerrainVisibilityFilter {
         }
     }
 
-    /** plane = column3 + sign * column(axis), matching ClippingHelperImpl's first four planes. */
+
     private boolean setPlane(int index, int sign, int axis) {
         float[] plane = planes[index];
         for (int i = 0; i < 4; i++) {

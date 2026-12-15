@@ -6,11 +6,7 @@ import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.ResourceLocation;
 
-/**
- * Delegating wrapper for one exact vanilla non-living entity renderer. RenderGlobal.renderEntities
- * asks {@code RenderManager.shouldRender -> Render.shouldRender} before drawing; this wrapper only adds
- * a distance limit there. doRender and doRenderShadowAndFire go to the original renderer unchanged.
- */
+
 final class DistanceCulledEntityRenderer extends Render<Entity> {
     private final Render<Entity> delegate;
 
@@ -41,7 +37,7 @@ final class DistanceCulledEntityRenderer extends Render<Entity> {
 
     @Override
     protected ResourceLocation getEntityTexture(Entity entity) {
-        // Never used: all drawing is delegated.
+
         return null;
     }
 }

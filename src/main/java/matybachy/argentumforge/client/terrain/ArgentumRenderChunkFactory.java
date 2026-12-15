@@ -6,7 +6,7 @@ import net.minecraft.client.renderer.chunk.RenderChunk;
 import net.minecraft.util.BlockPos;
 import net.minecraft.world.World;
 
-/** Replacement for VboChunkFactory/ListChunkFactory used by RenderGlobal's ViewFrustum. */
+
 public final class ArgentumRenderChunkFactory implements IRenderChunkFactory {
     private final boolean vbo;
 

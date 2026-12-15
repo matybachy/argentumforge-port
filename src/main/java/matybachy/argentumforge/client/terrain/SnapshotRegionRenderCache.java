@@ -10,12 +10,7 @@ import net.minecraft.world.EnumSkyBlock;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
-/**
- * {@link RegionRenderCache} returned from Forge's {@code RenderChunk.createRegionRenderCache} hook.
- * Every lookup the block renderers make inside the captured region is answered from an immutable
- * {@link SectionSnapshot}; the light logic mirrors {@code ChunkCache.getLightForExt}. Requests
- * outside the captured region (not expected from vanilla renderers) fall back to the vanilla cache.
- */
+
 final class SnapshotRegionRenderCache extends RegionRenderCache {
     private final SectionSnapshot snapshot;
 
@@ -78,10 +73,7 @@ final class SnapshotRegionRenderCache extends RegionRenderCache {
         return super.getBiomeGenForCoords(pos);
     }
 
-    /**
-     * A read the snapshot cannot answer goes to the vanilla cache. Inside the region that is normal (empty sections
-     * store no arrays, light near the region edge); outside it, vanilla's unchecked index would be wrong.
-     */
+
     private void recordFallback(String access, int x, int y, int z) {
         if (!snapshot.inRegion(x, y, z)) {
             TerrainStats.recordOutOfSnapshotRead();

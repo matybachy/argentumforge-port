@@ -11,12 +11,7 @@ import net.minecraftforge.fml.client.config.IConfigElement;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * In-game settings screen (Mods list -> ArgentumForge -> Config, or the "Open ArgentumForge settings" key).
- * Changes apply immediately: Forge posts {@code OnConfigChangedEvent} on Done, and {@code ClientProxy} saves the
- * file and calls {@link ArgentumConfig#sync()}. The integrated terrain path installs or restores itself on the
- * next client tick.
- */
+
 public final class ArgentumConfigScreen extends GuiConfig {
     public ArgentumConfigScreen(GuiScreen parent) {
         super(parent, elements(), ArgentumForge.MODID, false, false, "ArgentumForge",

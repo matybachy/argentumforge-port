@@ -3,7 +3,7 @@ package matybachy.argentumforge.client.mesh;
 import matybachy.argentumforge.client.compat.GpuBuffer;
 import net.minecraft.world.World;
 
-/** Chunk mesh containing opaque, alpha-tested cutout, and blended translucent VBOs. */
+
 public final class ChunkMesh {
     private final int chunkX;
     private final int chunkZ;

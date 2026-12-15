@@ -4,21 +4,15 @@ import matybachy.argentumforge.ArgentumConfig;
 import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.common.config.Property;
 
-/**
- * One ArgentumForge config key shown on the video settings screens. The Forge {@link Property} is the only source of
- * truth: the screen reads and writes it directly, and the property's type, valid values and min/max (from the
- * validation in {@link ArgentumConfig#sync()}) decide the widget and slider range.
- */
+
 final class ConfigOption {
     enum Kind { TOGGLE, CYCLE, SLIDER }
 
     final String key;
-    /**
-     * Changes the chunk renderer: applied only when the video settings are left, and labelled "(reload)". Must match
-     * the fields {@code ArgentumConfig.sync(false, ...)} keeps.
-     */
+
+
     final boolean reload;
-    /** Used only by the legacy overlay terrain path: disabled while terrainMode is integrated. */
+
     final boolean overlayOnly;
 
     private ConfigOption(String key, boolean reload, boolean overlayOnly) {
@@ -39,7 +33,7 @@ final class ConfigOption {
         return new ConfigOption(key, false, true);
     }
 
-    /** The backing property, looked up by key in every category; null if the key does not exist. */
+
     Property property() {
         Configuration cfg = ArgentumConfig.getConfiguration();
         if (cfg == null) return null;
@@ -73,7 +67,7 @@ final class ConfigOption {
         }
     }
 
-    /** True when the pending (not yet applied) terrainMode in the config is the integrated path. */
+
     static boolean pendingIntegratedMode() {
         Property mode = of("terrainMode").property();
         return mode == null || !ArgentumConfig.TERRAIN_MODE_OVERLAY.equalsIgnoreCase(mode.getString());

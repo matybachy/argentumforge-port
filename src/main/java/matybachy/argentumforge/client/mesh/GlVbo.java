@@ -7,7 +7,7 @@ import org.lwjgl.opengl.GL15;
 
 import java.nio.FloatBuffer;
 
-/** LWJGL 2 VBO wrapper for x,y,z,u,v,r,g,b,a vertices. */
+
 public final class GlVbo implements GpuBuffer {
     private static final int FLOATS_PER_VERTEX = 9;
     private static final int BYTES_PER_FLOAT = 4;

@@ -27,12 +27,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Opt-in distance limit for a fixed set of vanilla non-living entities. Forge 1.8.9 has no cancelable
- * render event for them, so the exact vanilla renderer instances in
- * {@code RenderManager.entityRenderMap} ({@code field_78729_o}) are wrapped; the wrapper only answers
- * {@code shouldRender} differently. A renderer that another mod has already replaced is left alone.
- */
+
 public final class NonLivingEntityCulling {
     private static final Object[][] TARGETS = {
             {EntityArrow.class, RenderArrow.class},
@@ -64,7 +59,7 @@ public final class NonLivingEntityCulling {
                 && ArgentumConfig.enableNonLivingEntityCulling;
     }
 
-    /** Client tick: install or remove wrappers to follow the configuration. */
+
     public static void onClientTick() {
         double distance = ArgentumConfig.nonLivingEntityCullingDistance;
         maxDistanceSq = distance * distance;
@@ -103,7 +98,7 @@ public final class NonLivingEntityCulling {
             for (Object[] target : TARGETS) {
                 Class<?> key = (Class<?>) target[0];
                 Render<?> current = map.get(key);
-                // Exact class match only: subclasses or mod replacements keep their own behavior.
+
                 if (current == null || current.getClass() != target[1]) continue;
                 map.put(key, new DistanceCulledEntityRenderer(manager, (Render<Entity>) current));
                 wrappedKeys.add(key);

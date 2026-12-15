@@ -6,12 +6,7 @@ import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.settings.GameSettings;
 
-/**
- * Replacement for Options > Video Settings: the vanilla video options most players use, the ArgentumForge options
- * that change the terrain path, and links to six pages that hold every other ArgentumForge option. Installed by
- * {@code ClientProxy} from {@code GuiOpenEvent}; see {@code ArgentumConfig.replaceVideoSettingsScreen}. With OptiFine
- * the screen is not replaced; its "ArgentumForge..." button opens {@link #optionsOnly}, without the vanilla options.
- */
+
 public final class ArgentumVideoSettingsGui extends ArgentumSettingsScreen {
     private static final int EFFECTS_ID = 101;
     private static final int TERRAIN_ID = 102;
@@ -31,7 +26,7 @@ public final class ArgentumVideoSettingsGui extends ArgentumSettingsScreen {
         this.vanillaOptions = vanillaOptions;
     }
 
-    /** ArgentumForge options only, for OptiFine's video settings screen, which shows the vanilla options itself. */
+
     public static ArgentumVideoSettingsGui optionsOnly(GuiScreen parent) {
         return new ArgentumVideoSettingsGui(parent, "argentumforge.video.title.main", false);
     }
@@ -61,7 +56,7 @@ public final class ArgentumVideoSettingsGui extends ArgentumSettingsScreen {
         addVanillaOption(GameSettings.Options.GUI_SCALE);
         addVanillaOption(GameSettings.Options.VIEW_BOBBING);
         addVanillaOption(GameSettings.Options.GAMMA);
-        // The vanilla screen hides this option when the driver has no VBO support.
+
         if (OpenGlHelper.vboSupported) addVanillaOption(GameSettings.Options.USE_VBO);
     }
 
@@ -74,7 +69,7 @@ public final class ArgentumVideoSettingsGui extends ArgentumSettingsScreen {
     private GuiScreen page(int id) {
         switch (id) {
             case EFFECTS_ID:
-                // Framebuffer composite/tint: only the legacy overlay pass uses it.
+
                 return new ArgentumOptionsPage(this, "argentumforge.video.title.effects",
                         ConfigOption.overlayOnly("enableOptionalEffects"),
                         ConfigOption.overlayOnly("optionalEffectsCompositeAlpha"),

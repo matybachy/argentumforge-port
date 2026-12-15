@@ -57,8 +57,7 @@ public final class ForgeOptionalEffectPipeline implements OptionalEffectPipeline
             return;
         }
 
-        // Keep a local reference because restoreMainBuffer() clears the field.
-        // This lets the finally block bind the main framebuffer again after compositing.
+
         final Framebuffer targetMainBuffer = mainBuffer;
         boolean depthWasEnabled = GL11.glIsEnabled(GL11.GL_DEPTH_TEST);
         boolean alphaWasEnabled = GL11.glIsEnabled(GL11.GL_ALPHA_TEST);
@@ -83,7 +82,7 @@ public final class ForgeOptionalEffectPipeline implements OptionalEffectPipeline
                     restoreMainBuffer();
                 }
             } catch (Throwable ignored) {
-                // The outer renderer still restores its GL attribute stack.
+
             } finally {
                 mainBuffer = null;
             }
@@ -100,7 +99,7 @@ public final class ForgeOptionalEffectPipeline implements OptionalEffectPipeline
         try {
             if (mainBuffer != null) mainBuffer.bindFramebuffer(true);
         } catch (Throwable ignored) {
-            // The outer renderer still restores its GL attribute stack.
+
         } finally {
             mainBuffer = null;
         }

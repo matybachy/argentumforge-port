@@ -20,11 +20,11 @@ public final class OptimizedWeatherRenderer extends IRenderHandler {
     private static final ResourceLocation RAIN_TEXTURE = new ResourceLocation("textures/environment/rain.png");
     private static final ResourceLocation SNOW_TEXTURE = new ResourceLocation("textures/environment/snow.png");
     private static final double NEAR_DISTANCE_SQ = 24.0D * 24.0D;
-    /** Below this horizontal length of the view vector (about 60 degrees pitch) directional filtering is off. */
+
     private static final double MIN_HORIZONTAL_LOOK = 0.5D;
     private final WeatherColumnCache columns = new WeatherColumnCache();
     private final FloatBuffer modelview = BufferUtils.createFloatBuffer(16);
-    /** lookX, lookZ (normalized horizontal view direction), sideX, sideZ, directional (1 or 0). */
+
     private final double[] cameraBasis = new double[5];
     private boolean disabledByFailure;
 
@@ -47,8 +47,7 @@ public final class OptimizedWeatherRenderer extends IRenderHandler {
         double cameraY = view.lastTickPosY + (view.posY - view.lastTickPosY) * partialTicks;
         double cameraZ = view.lastTickPosZ + (view.posZ - view.lastTickPosZ) * partialTicks;
 
-        // View direction from the camera matrix, not from the entity's rotation: freelook (for example Dawn's),
-        // third-person front view and other camera mods rotate the camera without turning the entity.
+
         if (!readCameraBasis()) return;
         double lookX = cameraBasis[0];
         double lookZ = cameraBasis[1];
@@ -58,7 +57,7 @@ public final class OptimizedWeatherRenderer extends IRenderHandler {
         int radius = Math.max(32, ArgentumConfig.weatherRenderRadiusBlocks);
         int radiusCeil = (int) Math.ceil(radius);
         double maxDistanceSq = RenderOptimizationMath.weatherMaxDistanceSq(radius);
-        // Looking steeply up or down, columns in every horizontal direction are on screen: no directional filter.
+
         double minForwardDot = directional
                 ? Math.max(-1.0D, Math.min(1.0D, ArgentumConfig.weatherFrustumMinDotPercent / 100.0D))
                 : -1.0D;
@@ -84,7 +83,7 @@ public final class OptimizedWeatherRenderer extends IRenderHandler {
             GL11.glDepthMask(false);
 
             columns.refresh(world, minX, minZ, maxX, maxZ, cameraX, cameraZ, radiusCeil + 1);
-            // Skip a whole pass (grid walk, texture bind, glBegin/glEnd) when no column needs it.
+
             if (columns.hasRain()) {
                 drawPass(mc, world, partialTicks, cameraX, cameraY, cameraZ, weatherStrength, sideX, sideZ, lookX, lookZ, maxDistanceSq, minForwardDot, minY, maxY, minX, maxX, minZ, maxZ, false);
             }
@@ -107,11 +106,7 @@ public final class OptimizedWeatherRenderer extends IRenderHandler {
         }
     }
 
-    /**
-     * Reads the horizontal view and side directions from GL_MODELVIEW_MATRIX, which holds the camera rotation while
-     * EntityRenderer.renderRainSnow calls the weather renderer. World-space view direction is minus the third row of
-     * the rotation part; the camera's right axis is its first row. Returns false when the matrix is unusable.
-     */
+
     private boolean readCameraBasis() {
         modelview.clear();
         try {
@@ -132,7 +127,7 @@ public final class OptimizedWeatherRenderer extends IRenderHandler {
             cameraBasis[0] = forwardX / forwardLength;
             cameraBasis[1] = forwardZ / forwardLength;
         } else {
-            // Straight up or down: the side axis is still valid; the forward direction only matters when directional.
+
             cameraBasis[0] = -cameraBasis[3];
             cameraBasis[1] = cameraBasis[2];
         }
@@ -219,12 +214,7 @@ public final class OptimizedWeatherRenderer extends IRenderHandler {
         GL11.glEnd();
     }
 
-    /**
-     * Biome precipitation type and precipitation height per column, rebuilt at most once per world
-     * tick or when the camera's column window moves, instead of twice per frame. Rain/snow selection
-     * is unchanged: snow if the biome enables snow, otherwise rain if it can spawn lightning.
-     * Precipitation height can lag a block change by at most one client tick.
-     */
+
     private static final class WeatherColumnCache {
         static final byte NONE = 0;
         static final byte RAIN = 1;
